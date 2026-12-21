@@ -1,0 +1,26 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "serviceusage:v1",
+  "name": "serviceusage",
+  "version": "v1",
+  "baseUrl": "https://serviceusage.googleapis.com/",
+  "resources": {
+    "services": {
+      "methods": {
+        "list": {
+          "id": "serviceusage.services.list",
+          "path": "v1/projects/{project}/services",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "filter": { "type": "string", "location": "query" },
+            "pageSize": { "type": "integer", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+        }
+      }
+    }
+  }
+}

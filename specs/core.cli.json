@@ -1,0 +1,39 @@
+[
+  {
+    "Command": "config get",
+    "Summary": "Print the value of a gcloud configuration property.",
+    "Usage": "gstratus config get PROPERTY",
+    "Args": [{ "Name": "PROPERTY", "Description": "Property name (e.g. core/project or project).", "Required": true }]
+  },
+  {
+    "Command": "config set",
+    "Summary": "Set a gcloud configuration property.",
+    "Usage": "gstratus config set PROPERTY VALUE",
+    "Args": [
+      { "Name": "PROPERTY", "Description": "Property name (e.g. core/project).", "Required": true },
+      { "Name": "VALUE", "Description": "Property value.", "Required": true }
+    ]
+  },
+  {
+    "Command": "config list",
+    "Summary": "List active configuration properties.",
+    "Usage": "gstratus config list [SECTION]",
+    "Args": [{ "Name": "SECTION", "Description": "Optional section name.", "Required": false }]
+  },
+  {
+    "Command": "auth print-access-token",
+    "Summary": "Print an OAuth2 access token for the active credential.",
+    "Usage": "gstratus auth print-access-token"
+  },
+  {
+    "Command": "auth print-identity-token",
+    "Summary": "Print an OIDC identity token.",
+    "Usage": "gstratus auth print-identity-token [--audiences=AUDIENCE]",
+    "Flags": [{ "Name": "audiences", "Type": "string", "Description": "Target audience for the identity token." }]
+  },
+  {
+    "Command": "auth list",
+    "Summary": "List credentialed accounts.",
+    "Usage": "gstratus auth list"
+  }
+]

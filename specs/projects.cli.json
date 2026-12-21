@@ -1,0 +1,21 @@
+[
+  {
+    "Command": "projects list",
+    "Summary": "List accessible Google Cloud projects.",
+    "Usage": "gstratus projects list",
+    "APIMethodID": "cloudresourcemanager.projects.list",
+    "ResponseKey": "projects",
+    "Columns": [
+      { "Header": "PROJECT_ID", "Field": "projectId" },
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "PROJECT_NUMBER", "Field": "projectNumber" }
+    ]
+  },
+  {
+    "Command": "projects describe",
+    "Summary": "Show metadata for a Google Cloud project.",
+    "Usage": "gstratus projects describe PROJECT_ID",
+    "APIMethodID": "cloudresourcemanager.projects.get",
+    "Args": [{ "Name": "projectId", "Description": "Project ID.", "Required": true }]
+  }
+]

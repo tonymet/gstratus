@@ -1,0 +1,34 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "cloudresourcemanager:v1",
+  "name": "cloudresourcemanager",
+  "version": "v1",
+  "baseUrl": "https://cloudresourcemanager.googleapis.com/",
+  "resources": {
+    "projects": {
+      "methods": {
+        "list": {
+          "id": "cloudresourcemanager.projects.list",
+          "path": "v1/projects",
+          "httpMethod": "GET",
+          "parameters": {
+            "filter": { "type": "string", "location": "query" },
+            "pageSize": { "type": "integer", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/cloudplatformprojects.readonly"]
+        },
+        "get": {
+          "id": "cloudresourcemanager.projects.get",
+          "path": "v1/projects/{projectId}",
+          "httpMethod": "GET",
+          "parameters": {
+            "projectId": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/cloudplatformprojects.readonly"]
+        }
+      }
+    }
+  }
+}

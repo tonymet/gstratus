@@ -1,0 +1,17 @@
+[
+  {
+    "Command": "services list",
+    "Summary": "List enabled Google Cloud services for the active project.",
+    "Usage": "gstratus services list [--enabled]",
+    "APIMethodID": "serviceusage.services.list",
+    "Flags": [
+      { "Name": "filter", "Type": "string", "Default": "state:ENABLED", "Description": "Server-side state filter." }
+    ],
+    "ResponseKey": "services",
+    "Columns": [
+      { "Header": "NAME", "Field": "config.name" },
+      { "Header": "TITLE", "Field": "config.title" },
+      { "Header": "STATE", "Field": "state" }
+    ]
+  }
+]

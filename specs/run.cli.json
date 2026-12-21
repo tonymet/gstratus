@@ -1,0 +1,92 @@
+[
+  {
+    "Command": "run services list",
+    "Summary": "List Cloud Run services.",
+    "Usage": "gstratus run services list [--region=REGION]",
+    "APIMethodID": "run.projects.locations.services.list"
+  },
+  {
+    "Command": "run services describe",
+    "Summary": "Describe a Cloud Run service.",
+    "Usage": "gstratus run services describe SERVICE [--region=REGION]",
+    "APIMethodID": "run.projects.locations.services.get"
+  },
+  {
+    "Command": "run services delete",
+    "Summary": "Delete a Cloud Run service.",
+    "Usage": "gstratus run services delete SERVICE [--region=REGION]",
+    "APIMethodID": "run.projects.locations.services.delete"
+  },
+  {
+    "Command": "run deploy",
+    "Summary": "Deploy a container image to Cloud Run.",
+    "Usage": "gstratus run deploy SERVICE --image=IMAGE [--region=REGION]",
+    "APIMethodID": "run.projects.locations.services.create"
+  },
+  {
+    "Command": "run jobs list",
+    "Summary": "List Cloud Run jobs.",
+    "Usage": "gstratus run jobs list --region=REGION",
+    "APIMethodID": "run.projects.locations.jobs.list",
+    "Flags": [{ "Name": "region", "Type": "string", "Required": true, "Description": "Region (or set run/region)." }],
+    "ResponseKey": "jobs",
+    "Columns": [
+      { "Header": "JOB", "Field": "name", "Transform": "basename" },
+      { "Header": "LAST_EXECUTION", "Field": "latestCreatedExecution.name", "Transform": "basename" },
+      { "Header": "CREATOR", "Field": "creator" }
+    ]
+  },
+  {
+    "Command": "run jobs describe",
+    "Summary": "Describe a Cloud Run job.",
+    "Usage": "gstratus run jobs describe JOB --region=REGION",
+    "APIMethodID": "run.projects.locations.jobs.get",
+    "Args": [{ "Name": "job", "Description": "Job name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "run jobs execute",
+    "Summary": "Execute a Cloud Run job.",
+    "Usage": "gstratus run jobs execute JOB --region=REGION",
+    "APIMethodID": "run.projects.locations.jobs.run",
+    "Args": [{ "Name": "job", "Description": "Job name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "run jobs delete",
+    "Summary": "Delete a Cloud Run job.",
+    "Usage": "gstratus run jobs delete JOB --region=REGION",
+    "APIMethodID": "run.projects.locations.jobs.delete",
+    "Args": [{ "Name": "job", "Description": "Job name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "run jobs executions list",
+    "Summary": "List executions for a Cloud Run job.",
+    "Usage": "gstratus run jobs executions list [--job=JOB] --region=REGION",
+    "APIMethodID": "run.projects.locations.jobs.executions.list",
+    "Flags": [
+      { "Name": "job", "Type": "string", "Default": "-", "Description": "Job name (defaults to all jobs)." },
+      { "Name": "region", "Type": "string", "Required": true, "Description": "Region (or set run/region)." }
+    ],
+    "ResponseKey": "executions",
+    "Columns": [
+      { "Header": "EXECUTION", "Field": "name", "Transform": "basename" },
+      { "Header": "JOB", "Field": "job", "Transform": "basename" },
+      { "Header": "RUNNING", "Field": "runningCount" },
+      { "Header": "SUCCEEDED", "Field": "succeededCount" },
+      { "Header": "FAILED", "Field": "failedCount" }
+    ]
+  },
+  {
+    "Command": "run jobs executions describe",
+    "Summary": "Describe a Cloud Run job execution.",
+    "Usage": "gstratus run jobs executions describe EXECUTION --job=JOB --region=REGION",
+    "APIMethodID": "run.projects.locations.jobs.executions.get",
+    "Args": [{ "Name": "execution", "Description": "Execution name.", "Required": true }],
+    "Flags": [
+      { "Name": "job", "Type": "string", "Description": "Job name.", "Required": true },
+      { "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }
+    ]
+  }
+]

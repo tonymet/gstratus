@@ -1,0 +1,129 @@
+{
+  "services": [
+    {
+      "service": "secretmanager",
+      "version": "v1",
+      "discoveryUrl": "https://secretmanager.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "secretmanager.projects.secrets.list",
+        "secretmanager.projects.secrets.get",
+        "secretmanager.projects.secrets.create",
+        "secretmanager.projects.secrets.delete",
+        "secretmanager.projects.secrets.addVersion",
+        "secretmanager.projects.secrets.versions.list",
+        "secretmanager.projects.secrets.versions.access"
+      ]
+    },
+    {
+      "service": "storage",
+      "version": "v1",
+      "discoveryUrl": "https://storage.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "storage.buckets.list",
+        "storage.objects.list",
+        "storage.objects.get",
+        "storage.objects.insert",
+        "storage.objects.delete"
+      ]
+    },
+    {
+      "service": "run",
+      "version": "v2",
+      "discoveryUrl": "https://run.googleapis.com/$discovery/rest?version=v2",
+      "methods": [
+        "run.projects.locations.services.list",
+        "run.projects.locations.services.get",
+        "run.projects.locations.services.create",
+        "run.projects.locations.services.patch",
+        "run.projects.locations.services.delete",
+        "run.projects.locations.jobs.list",
+        "run.projects.locations.jobs.get",
+        "run.projects.locations.jobs.run",
+        "run.projects.locations.jobs.delete",
+        "run.projects.locations.jobs.executions.list",
+        "run.projects.locations.jobs.executions.get"
+      ]
+    },
+    {
+      "service": "compute",
+      "version": "v1",
+      "discoveryUrl": "https://compute.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "compute.instances.aggregatedList",
+        "compute.instances.list",
+        "compute.instances.get",
+        "compute.instances.start",
+        "compute.instances.stop",
+        "compute.instances.delete",
+        "compute.zoneOperations.get",
+        "compute.zones.list",
+        "compute.zones.get",
+        "compute.regions.list",
+        "compute.regions.get",
+        "compute.networks.list",
+        "compute.networks.get",
+        "compute.disks.aggregatedList",
+        "compute.disks.get",
+        "compute.firewalls.list",
+        "compute.firewalls.get",
+        "compute.subnetworks.aggregatedList",
+        "compute.subnetworks.get",
+        "compute.addresses.aggregatedList",
+        "compute.addresses.get",
+        "compute.routers.aggregatedList",
+        "compute.routers.get",
+        "compute.machineTypes.aggregatedList",
+        "compute.machineTypes.get",
+        "compute.images.list",
+        "compute.images.get",
+        "compute.snapshots.list",
+        "compute.snapshots.get",
+        "compute.forwardingRules.aggregatedList",
+        "compute.forwardingRules.get",
+        "compute.backendServices.aggregatedList",
+        "compute.backendServices.get",
+        "compute.healthChecks.list",
+        "compute.healthChecks.get",
+        "compute.projects.get"
+      ]
+    },
+    {
+      "service": "cloudresourcemanager",
+      "version": "v1",
+      "discoveryUrl": "https://cloudresourcemanager.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "cloudresourcemanager.projects.list",
+        "cloudresourcemanager.projects.get"
+      ]
+    },
+    {
+      "service": "iam",
+      "version": "v1",
+      "discoveryUrl": "https://iam.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "iam.projects.serviceAccounts.list",
+        "iam.projects.serviceAccounts.get",
+        "iam.roles.list"
+      ]
+    },
+    {
+      "service": "serviceusage",
+      "version": "v1",
+      "discoveryUrl": "https://serviceusage.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "serviceusage.services.list"
+      ]
+    },
+    {
+      "service": "pubsub",
+      "version": "v1",
+      "discoveryUrl": "https://pubsub.googleapis.com/$discovery/rest?version=v1",
+      "methods": [
+        "pubsub.projects.topics.list",
+        "pubsub.projects.topics.get",
+        "pubsub.projects.subscriptions.list",
+        "pubsub.projects.subscriptions.get"
+      ]
+    }
+  ]
+}

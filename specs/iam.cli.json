@@ -1,0 +1,33 @@
+[
+  {
+    "Command": "iam service-accounts list",
+    "Summary": "List IAM service accounts in the active project.",
+    "Usage": "gstratus iam service-accounts list",
+    "APIMethodID": "iam.projects.serviceAccounts.list",
+    "ResponseKey": "accounts",
+    "Columns": [
+      { "Header": "DISPLAY_NAME", "Field": "displayName" },
+      { "Header": "EMAIL", "Field": "email" },
+      { "Header": "DISABLED", "Field": "disabled" }
+    ]
+  },
+  {
+    "Command": "iam service-accounts describe",
+    "Summary": "Describe an IAM service account.",
+    "Usage": "gstratus iam service-accounts describe EMAIL",
+    "APIMethodID": "iam.projects.serviceAccounts.get",
+    "Args": [{ "Name": "serviceAccount", "Description": "Service account email.", "Required": true }]
+  },
+  {
+    "Command": "iam roles list",
+    "Summary": "List predefined IAM roles.",
+    "Usage": "gstratus iam roles list",
+    "APIMethodID": "iam.roles.list",
+    "ResponseKey": "roles",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "TITLE", "Field": "title" },
+      { "Header": "STAGE", "Field": "stage" }
+    ]
+  }
+]

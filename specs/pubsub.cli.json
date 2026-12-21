@@ -1,0 +1,39 @@
+[
+  {
+    "Command": "pubsub topics list",
+    "Summary": "List Pub/Sub topics in the active project.",
+    "Usage": "gstratus pubsub topics list",
+    "APIMethodID": "pubsub.projects.topics.list",
+    "ResponseKey": "topics",
+    "Columns": [
+      { "Header": "NAME", "Field": "name", "Transform": "basename" },
+      { "Header": "RESOURCE", "Field": "name" }
+    ]
+  },
+  {
+    "Command": "pubsub topics describe",
+    "Summary": "Describe a Pub/Sub topic.",
+    "Usage": "gstratus pubsub topics describe TOPIC",
+    "APIMethodID": "pubsub.projects.topics.get",
+    "Args": [{ "Name": "topic", "Description": "Topic ID.", "Required": true }]
+  },
+  {
+    "Command": "pubsub subscriptions list",
+    "Summary": "List Pub/Sub subscriptions in the active project.",
+    "Usage": "gstratus pubsub subscriptions list",
+    "APIMethodID": "pubsub.projects.subscriptions.list",
+    "ResponseKey": "subscriptions",
+    "Columns": [
+      { "Header": "NAME", "Field": "name", "Transform": "basename" },
+      { "Header": "TOPIC", "Field": "topic", "Transform": "basename" },
+      { "Header": "ACK_DEADLINE", "Field": "ackDeadlineSeconds" }
+    ]
+  },
+  {
+    "Command": "pubsub subscriptions describe",
+    "Summary": "Describe a Pub/Sub subscription.",
+    "Usage": "gstratus pubsub subscriptions describe SUBSCRIPTION",
+    "APIMethodID": "pubsub.projects.subscriptions.get",
+    "Args": [{ "Name": "subscription", "Description": "Subscription ID.", "Required": true }]
+  }
+]

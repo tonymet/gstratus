@@ -1,0 +1,53 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "iam:v1",
+  "name": "iam",
+  "version": "v1",
+  "baseUrl": "https://iam.googleapis.com/",
+  "resources": {
+    "projects": {
+      "resources": {
+        "serviceAccounts": {
+          "methods": {
+            "list": {
+              "id": "iam.projects.serviceAccounts.list",
+              "path": "v1/projects/{project}/serviceAccounts",
+              "httpMethod": "GET",
+              "parameters": {
+                "project": { "type": "string", "location": "path", "required": true },
+                "pageSize": { "type": "integer", "location": "query" },
+                "pageToken": { "type": "string", "location": "query" }
+              },
+              "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+            },
+            "get": {
+              "id": "iam.projects.serviceAccounts.get",
+              "path": "v1/projects/{project}/serviceAccounts/{serviceAccount}",
+              "httpMethod": "GET",
+              "parameters": {
+                "project": { "type": "string", "location": "path", "required": true },
+                "serviceAccount": { "type": "string", "location": "path", "required": true }
+              },
+              "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+            }
+          }
+        }
+      }
+    },
+    "roles": {
+      "methods": {
+        "list": {
+          "id": "iam.roles.list",
+          "path": "v1/roles",
+          "httpMethod": "GET",
+          "parameters": {
+            "pageSize": { "type": "integer", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+        }
+      }
+    }
+  }
+}

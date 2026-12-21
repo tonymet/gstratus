@@ -1,0 +1,452 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "compute:v1",
+  "name": "compute",
+  "version": "v1",
+  "baseUrl": "https://compute.googleapis.com/",
+  "resources": {
+    "instances": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.instances.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/instances",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "filter": { "type": "string", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" },
+            "maxResults": { "type": "integer", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "list": {
+          "id": "compute.instances.list",
+          "path": "compute/v1/projects/{project}/zones/{zone}/instances",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "filter": { "type": "string", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.instances.get",
+          "path": "compute/v1/projects/{project}/zones/{zone}/instances/{instance}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "instance": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "start": {
+          "id": "compute.instances.start",
+          "path": "compute/v1/projects/{project}/zones/{zone}/instances/{instance}/start",
+          "httpMethod": "POST",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "instance": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute"]
+        },
+        "stop": {
+          "id": "compute.instances.stop",
+          "path": "compute/v1/projects/{project}/zones/{zone}/instances/{instance}/stop",
+          "httpMethod": "POST",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "instance": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute"]
+        },
+        "delete": {
+          "id": "compute.instances.delete",
+          "path": "compute/v1/projects/{project}/zones/{zone}/instances/{instance}",
+          "httpMethod": "DELETE",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "instance": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute"]
+        }
+      }
+    },
+    "zoneOperations": {
+      "methods": {
+        "get": {
+          "id": "compute.zoneOperations.get",
+          "path": "compute/v1/projects/{project}/zones/{zone}/operations/{operation}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "operation": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "zones": {
+      "methods": {
+        "list": {
+          "id": "compute.zones.list",
+          "path": "compute/v1/projects/{project}/zones",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.zones.get",
+          "path": "compute/v1/projects/{project}/zones/{zone}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "regions": {
+      "methods": {
+        "list": {
+          "id": "compute.regions.list",
+          "path": "compute/v1/projects/{project}/regions",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.regions.get",
+          "path": "compute/v1/projects/{project}/regions/{region}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "region": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "networks": {
+      "methods": {
+        "list": {
+          "id": "compute.networks.list",
+          "path": "compute/v1/projects/{project}/global/networks",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.networks.get",
+          "path": "compute/v1/projects/{project}/global/networks/{network}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "network": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "disks": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.disks.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/disks",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.disks.get",
+          "path": "compute/v1/projects/{project}/zones/{zone}/disks/{disk}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "disk": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "firewalls": {
+      "methods": {
+        "list": {
+          "id": "compute.firewalls.list",
+          "path": "compute/v1/projects/{project}/global/firewalls",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.firewalls.get",
+          "path": "compute/v1/projects/{project}/global/firewalls/{firewall}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "firewall": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "subnetworks": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.subnetworks.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/subnetworks",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.subnetworks.get",
+          "path": "compute/v1/projects/{project}/regions/{region}/subnetworks/{subnetwork}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "region": { "type": "string", "location": "path", "required": true },
+            "subnetwork": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "addresses": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.addresses.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/addresses",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.addresses.get",
+          "path": "compute/v1/projects/{project}/regions/{region}/addresses/{address}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "region": { "type": "string", "location": "path", "required": true },
+            "address": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "routers": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.routers.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/routers",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.routers.get",
+          "path": "compute/v1/projects/{project}/regions/{region}/routers/{router}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "region": { "type": "string", "location": "path", "required": true },
+            "router": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "machineTypes": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.machineTypes.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/machineTypes",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.machineTypes.get",
+          "path": "compute/v1/projects/{project}/zones/{zone}/machineTypes/{machineType}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "zone": { "type": "string", "location": "path", "required": true },
+            "machineType": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "images": {
+      "methods": {
+        "list": {
+          "id": "compute.images.list",
+          "path": "compute/v1/projects/{project}/global/images",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.images.get",
+          "path": "compute/v1/projects/{project}/global/images/{image}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "image": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "snapshots": {
+      "methods": {
+        "list": {
+          "id": "compute.snapshots.list",
+          "path": "compute/v1/projects/{project}/global/snapshots",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.snapshots.get",
+          "path": "compute/v1/projects/{project}/global/snapshots/{snapshot}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "snapshot": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "forwardingRules": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.forwardingRules.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/forwardingRules",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.forwardingRules.get",
+          "path": "compute/v1/projects/{project}/regions/{region}/forwardingRules/{forwardingRule}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "region": { "type": "string", "location": "path", "required": true },
+            "forwardingRule": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "backendServices": {
+      "methods": {
+        "aggregatedList": {
+          "id": "compute.backendServices.aggregatedList",
+          "path": "compute/v1/projects/{project}/aggregated/backendServices",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.backendServices.get",
+          "path": "compute/v1/projects/{project}/global/backendServices/{backendService}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "backendService": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "healthChecks": {
+      "methods": {
+        "list": {
+          "id": "compute.healthChecks.list",
+          "path": "compute/v1/projects/{project}/global/healthChecks",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        },
+        "get": {
+          "id": "compute.healthChecks.get",
+          "path": "compute/v1/projects/{project}/global/healthChecks/{healthCheck}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true },
+            "healthCheck": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    },
+    "projects": {
+      "methods": {
+        "get": {
+          "id": "compute.projects.get",
+          "path": "compute/v1/projects/{project}",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/compute.readonly"]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "run:v2",
+  "name": "run",
+  "version": "v2",
+  "baseUrl": "https://run.googleapis.com/",
+  "resources": {
+    "projects": {
+      "resources": {
+        "locations": {
+          "resources": {
+            "services": {
+              "methods": {
+                "list": {
+                  "id": "run.projects.locations.services.list",
+                  "path": "v2/{+parent}/services",
+                  "httpMethod": "GET",
+                  "parameters": {
+                    "parent": { "type": "string", "location": "path", "required": true },
+                    "pageSize": { "type": "integer", "location": "query" },
+                    "pageToken": { "type": "string", "location": "query" }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "get": {
+                  "id": "run.projects.locations.services.get",
+                  "path": "v2/{+name}",
+                  "httpMethod": "GET",
+                  "parameters": {
+                    "name": { "type": "string", "location": "path", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "create": {
+                  "id": "run.projects.locations.services.create",
+                  "path": "v2/{+parent}/services",
+                  "httpMethod": "POST",
+                  "parameters": {
+                    "parent": { "type": "string", "location": "path", "required": true },
+                    "serviceId": { "type": "string", "location": "query", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "patch": {
+                  "id": "run.projects.locations.services.patch",
+                  "path": "v2/{+name}",
+                  "httpMethod": "PATCH",
+                  "parameters": {
+                    "name": { "type": "string", "location": "path", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "delete": {
+                  "id": "run.projects.locations.services.delete",
+                  "path": "v2/{+name}",
+                  "httpMethod": "DELETE",
+                  "parameters": {
+                    "name": { "type": "string", "location": "path", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                }
+              }
+            },
+            "jobs": {
+              "methods": {
+                "list": {
+                  "id": "run.projects.locations.jobs.list",
+                  "path": "v2/projects/{project}/locations/{region}/jobs",
+                  "httpMethod": "GET",
+                  "parameters": {
+                    "project": { "type": "string", "location": "path", "required": true },
+                    "region": { "type": "string", "location": "path", "required": true },
+                    "pageSize": { "type": "integer", "location": "query" },
+                    "pageToken": { "type": "string", "location": "query" }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "get": {
+                  "id": "run.projects.locations.jobs.get",
+                  "path": "v2/projects/{project}/locations/{region}/jobs/{job}",
+                  "httpMethod": "GET",
+                  "parameters": {
+                    "project": { "type": "string", "location": "path", "required": true },
+                    "region": { "type": "string", "location": "path", "required": true },
+                    "job": { "type": "string", "location": "path", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "run": {
+                  "id": "run.projects.locations.jobs.run",
+                  "path": "v2/projects/{project}/locations/{region}/jobs/{job}:run",
+                  "httpMethod": "POST",
+                  "parameters": {
+                    "project": { "type": "string", "location": "path", "required": true },
+                    "region": { "type": "string", "location": "path", "required": true },
+                    "job": { "type": "string", "location": "path", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                },
+                "delete": {
+                  "id": "run.projects.locations.jobs.delete",
+                  "path": "v2/projects/{project}/locations/{region}/jobs/{job}",
+                  "httpMethod": "DELETE",
+                  "parameters": {
+                    "project": { "type": "string", "location": "path", "required": true },
+                    "region": { "type": "string", "location": "path", "required": true },
+                    "job": { "type": "string", "location": "path", "required": true }
+                  },
+                  "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                }
+              },
+              "resources": {
+                "executions": {
+                  "methods": {
+                    "list": {
+                      "id": "run.projects.locations.jobs.executions.list",
+                      "path": "v2/projects/{project}/locations/{region}/jobs/{job}/executions",
+                      "httpMethod": "GET",
+                      "parameters": {
+                        "project": { "type": "string", "location": "path", "required": true },
+                        "region": { "type": "string", "location": "path", "required": true },
+                        "job": { "type": "string", "location": "path", "required": true },
+                        "pageSize": { "type": "integer", "location": "query" },
+                        "pageToken": { "type": "string", "location": "query" }
+                      },
+                      "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                    },
+                    "get": {
+                      "id": "run.projects.locations.jobs.executions.get",
+                      "path": "v2/projects/{project}/locations/{region}/jobs/{job}/executions/{execution}",
+                      "httpMethod": "GET",
+                      "parameters": {
+                        "project": { "type": "string", "location": "path", "required": true },
+                        "region": { "type": "string", "location": "path", "required": true },
+                        "job": { "type": "string", "location": "path", "required": true },
+                        "execution": { "type": "string", "location": "path", "required": true }
+                      },
+                      "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

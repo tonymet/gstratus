@@ -1,0 +1,26 @@
+[
+  {
+    "Command": "storage buckets list",
+    "Summary": "List Cloud Storage buckets in the active project.",
+    "Usage": "gstratus storage buckets list",
+    "APIMethodID": "storage.buckets.list"
+  },
+  {
+    "Command": "storage ls",
+    "Summary": "List Cloud Storage buckets or objects.",
+    "Usage": "gstratus storage ls [gs://BUCKET[/PREFIX]]",
+    "APIMethodID": "storage.objects.list"
+  },
+  {
+    "Command": "storage cp",
+    "Summary": "Copy files between local filesystem (or stdin/stdout) and Cloud Storage.",
+    "Usage": "gstratus storage cp SRC DST",
+    "APIMethodID": "storage.objects.insert"
+  },
+  {
+    "Command": "storage rm",
+    "Summary": "Delete a Cloud Storage object.",
+    "Usage": "gstratus storage rm gs://BUCKET/OBJECT",
+    "APIMethodID": "storage.objects.delete"
+  }
+]

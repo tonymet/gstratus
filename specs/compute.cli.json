@@ -1,0 +1,321 @@
+[
+  {
+    "Command": "compute instances list",
+    "Summary": "List Compute Engine VM instances.",
+    "Usage": "gstratus compute instances list [--zones=ZONE]",
+    "APIMethodID": "compute.instances.aggregatedList"
+  },
+  {
+    "Command": "compute instances describe",
+    "Summary": "Describe a Compute Engine VM instance.",
+    "Usage": "gstratus compute instances describe INSTANCE --zone=ZONE",
+    "APIMethodID": "compute.instances.get"
+  },
+  {
+    "Command": "compute instances start",
+    "Summary": "Start a stopped Compute Engine VM instance.",
+    "Usage": "gstratus compute instances start INSTANCE --zone=ZONE",
+    "APIMethodID": "compute.instances.start"
+  },
+  {
+    "Command": "compute instances stop",
+    "Summary": "Stop a running Compute Engine VM instance.",
+    "Usage": "gstratus compute instances stop INSTANCE --zone=ZONE",
+    "APIMethodID": "compute.instances.stop"
+  },
+  {
+    "Command": "compute instances delete",
+    "Summary": "Delete a Compute Engine VM instance.",
+    "Usage": "gstratus compute instances delete INSTANCE --zone=ZONE",
+    "APIMethodID": "compute.instances.delete"
+  },
+  {
+    "Command": "compute zones list",
+    "Summary": "List Compute Engine zones.",
+    "Usage": "gstratus compute zones list",
+    "APIMethodID": "compute.zones.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "REGION", "Field": "region", "Transform": "basename" },
+      { "Header": "STATUS", "Field": "status" }
+    ]
+  },
+  {
+    "Command": "compute zones describe",
+    "Summary": "Describe a Compute Engine zone.",
+    "Usage": "gstratus compute zones describe ZONE",
+    "APIMethodID": "compute.zones.get",
+    "Args": [{ "Name": "zone", "Description": "Zone name.", "Required": true }]
+  },
+  {
+    "Command": "compute regions list",
+    "Summary": "List Compute Engine regions.",
+    "Usage": "gstratus compute regions list",
+    "APIMethodID": "compute.regions.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "STATUS", "Field": "status" },
+      { "Header": "DESCRIPTION", "Field": "description" }
+    ]
+  },
+  {
+    "Command": "compute regions describe",
+    "Summary": "Describe a Compute Engine region.",
+    "Usage": "gstratus compute regions describe REGION",
+    "APIMethodID": "compute.regions.get",
+    "Args": [{ "Name": "region", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "compute networks list",
+    "Summary": "List VPC networks.",
+    "Usage": "gstratus compute networks list",
+    "APIMethodID": "compute.networks.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "SUBNET_MODE", "Field": "autoCreateSubnetworks" },
+      { "Header": "BGP_ROUTING_MODE", "Field": "routingConfig.routingMode" }
+    ]
+  },
+  {
+    "Command": "compute networks describe",
+    "Summary": "Describe a VPC network.",
+    "Usage": "gstratus compute networks describe NETWORK",
+    "APIMethodID": "compute.networks.get",
+    "Args": [{ "Name": "network", "Description": "Network name.", "Required": true }]
+  },
+  {
+    "Command": "compute disks list",
+    "Summary": "List Compute Engine persistent disks.",
+    "Usage": "gstratus compute disks list",
+    "APIMethodID": "compute.disks.aggregatedList",
+    "ResponseKey": "aggregated:disks",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "ZONE", "Field": "zone", "Transform": "basename" },
+      { "Header": "SIZE_GB", "Field": "sizeGb" },
+      { "Header": "TYPE", "Field": "type", "Transform": "basename" },
+      { "Header": "STATUS", "Field": "status" }
+    ]
+  },
+  {
+    "Command": "compute disks describe",
+    "Summary": "Describe a Compute Engine persistent disk.",
+    "Usage": "gstratus compute disks describe DISK --zone=ZONE",
+    "APIMethodID": "compute.disks.get",
+    "Args": [{ "Name": "disk", "Description": "Disk name.", "Required": true }],
+    "Flags": [{ "Name": "zone", "Type": "string", "Description": "Zone name.", "Required": true }]
+  },
+  {
+    "Command": "compute firewall-rules list",
+    "Summary": "List VPC firewall rules.",
+    "Usage": "gstratus compute firewall-rules list",
+    "APIMethodID": "compute.firewalls.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "NETWORK", "Field": "network", "Transform": "basename" },
+      { "Header": "DIRECTION", "Field": "direction" },
+      { "Header": "PRIORITY", "Field": "priority" }
+    ]
+  },
+  {
+    "Command": "compute firewall-rules describe",
+    "Summary": "Describe a VPC firewall rule.",
+    "Usage": "gstratus compute firewall-rules describe RULE",
+    "APIMethodID": "compute.firewalls.get",
+    "Args": [{ "Name": "firewall", "Description": "Firewall rule name.", "Required": true }]
+  },
+  {
+    "Command": "compute networks subnets list",
+    "Summary": "List VPC subnetworks.",
+    "Usage": "gstratus compute networks subnets list",
+    "APIMethodID": "compute.subnetworks.aggregatedList",
+    "ResponseKey": "aggregated:subnetworks",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "REGION", "Field": "region", "Transform": "basename" },
+      { "Header": "NETWORK", "Field": "network", "Transform": "basename" },
+      { "Header": "RANGE", "Field": "ipCidrRange" }
+    ]
+  },
+  {
+    "Command": "compute networks subnets describe",
+    "Summary": "Describe a VPC subnetwork.",
+    "Usage": "gstratus compute networks subnets describe SUBNET --region=REGION",
+    "APIMethodID": "compute.subnetworks.get",
+    "Args": [{ "Name": "subnetwork", "Description": "Subnetwork name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "compute addresses list",
+    "Summary": "List reserved IP addresses.",
+    "Usage": "gstratus compute addresses list",
+    "APIMethodID": "compute.addresses.aggregatedList",
+    "ResponseKey": "aggregated:addresses",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "ADDRESS_RANGE", "Field": "address" },
+      { "Header": "TYPE", "Field": "addressType" },
+      { "Header": "PURPOSE", "Field": "purpose" },
+      { "Header": "REGION", "Field": "region", "Transform": "basename" },
+      { "Header": "STATUS", "Field": "status" }
+    ]
+  },
+  {
+    "Command": "compute addresses describe",
+    "Summary": "Describe a reserved IP address.",
+    "Usage": "gstratus compute addresses describe ADDRESS --region=REGION",
+    "APIMethodID": "compute.addresses.get",
+    "Args": [{ "Name": "address", "Description": "Address name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "compute routers list",
+    "Summary": "List Cloud Routers.",
+    "Usage": "gstratus compute routers list",
+    "APIMethodID": "compute.routers.aggregatedList",
+    "ResponseKey": "aggregated:routers",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "REGION", "Field": "region", "Transform": "basename" },
+      { "Header": "NETWORK", "Field": "network", "Transform": "basename" }
+    ]
+  },
+  {
+    "Command": "compute routers describe",
+    "Summary": "Describe a Cloud Router.",
+    "Usage": "gstratus compute routers describe ROUTER --region=REGION",
+    "APIMethodID": "compute.routers.get",
+    "Args": [{ "Name": "router", "Description": "Router name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "compute machine-types list",
+    "Summary": "List Compute Engine machine types.",
+    "Usage": "gstratus compute machine-types list",
+    "APIMethodID": "compute.machineTypes.aggregatedList",
+    "ResponseKey": "aggregated:machineTypes",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "ZONE", "Field": "zone" },
+      { "Header": "CPUS", "Field": "guestCpus" },
+      { "Header": "MEMORY_MB", "Field": "memoryMb" }
+    ]
+  },
+  {
+    "Command": "compute machine-types describe",
+    "Summary": "Describe a Compute Engine machine type.",
+    "Usage": "gstratus compute machine-types describe TYPE --zone=ZONE",
+    "APIMethodID": "compute.machineTypes.get",
+    "Args": [{ "Name": "machineType", "Description": "Machine type name.", "Required": true }],
+    "Flags": [{ "Name": "zone", "Type": "string", "Description": "Zone name.", "Required": true }]
+  },
+  {
+    "Command": "compute images list",
+    "Summary": "List custom Compute Engine images.",
+    "Usage": "gstratus compute images list",
+    "APIMethodID": "compute.images.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "FAMILY", "Field": "family" },
+      { "Header": "DISK_SIZE_GB", "Field": "diskSizeGb" },
+      { "Header": "STATUS", "Field": "status" }
+    ]
+  },
+  {
+    "Command": "compute images describe",
+    "Summary": "Describe a Compute Engine image.",
+    "Usage": "gstratus compute images describe IMAGE",
+    "APIMethodID": "compute.images.get",
+    "Args": [{ "Name": "image", "Description": "Image name.", "Required": true }]
+  },
+  {
+    "Command": "compute snapshots list",
+    "Summary": "List Compute Engine disk snapshots.",
+    "Usage": "gstratus compute snapshots list",
+    "APIMethodID": "compute.snapshots.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "DISK_SIZE_GB", "Field": "diskSizeGb" },
+      { "Header": "SRC_DISK", "Field": "sourceDisk", "Transform": "basename" },
+      { "Header": "STATUS", "Field": "status" }
+    ]
+  },
+  {
+    "Command": "compute snapshots describe",
+    "Summary": "Describe a Compute Engine disk snapshot.",
+    "Usage": "gstratus compute snapshots describe SNAPSHOT",
+    "APIMethodID": "compute.snapshots.get",
+    "Args": [{ "Name": "snapshot", "Description": "Snapshot name.", "Required": true }]
+  },
+  {
+    "Command": "compute forwarding-rules list",
+    "Summary": "List forwarding rules.",
+    "Usage": "gstratus compute forwarding-rules list",
+    "APIMethodID": "compute.forwardingRules.aggregatedList",
+    "ResponseKey": "aggregated:forwardingRules",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "REGION", "Field": "region", "Transform": "basename" },
+      { "Header": "IP_ADDRESS", "Field": "IPAddress" },
+      { "Header": "IP_PROTOCOL", "Field": "IPProtocol" },
+      { "Header": "TARGET", "Field": "target", "Transform": "basename" }
+    ]
+  },
+  {
+    "Command": "compute forwarding-rules describe",
+    "Summary": "Describe a forwarding rule.",
+    "Usage": "gstratus compute forwarding-rules describe RULE --region=REGION",
+    "APIMethodID": "compute.forwardingRules.get",
+    "Args": [{ "Name": "forwardingRule", "Description": "Forwarding rule name.", "Required": true }],
+    "Flags": [{ "Name": "region", "Type": "string", "Description": "Region name.", "Required": true }]
+  },
+  {
+    "Command": "compute backend-services list",
+    "Summary": "List backend services.",
+    "Usage": "gstratus compute backend-services list",
+    "APIMethodID": "compute.backendServices.aggregatedList",
+    "ResponseKey": "aggregated:backendServices",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "PROTOCOL", "Field": "protocol" },
+      { "Header": "LOAD_BALANCING_SCHEME", "Field": "loadBalancingScheme" }
+    ]
+  },
+  {
+    "Command": "compute backend-services describe",
+    "Summary": "Describe a backend service.",
+    "Usage": "gstratus compute backend-services describe BACKEND_SERVICE",
+    "APIMethodID": "compute.backendServices.get",
+    "Args": [{ "Name": "backendService", "Description": "Backend service name.", "Required": true }]
+  },
+  {
+    "Command": "compute health-checks list",
+    "Summary": "List health checks.",
+    "Usage": "gstratus compute health-checks list",
+    "APIMethodID": "compute.healthChecks.list",
+    "ResponseKey": "items",
+    "Columns": [
+      { "Header": "NAME", "Field": "name" },
+      { "Header": "TYPE", "Field": "type" }
+    ]
+  },
+  {
+    "Command": "compute health-checks describe",
+    "Summary": "Describe a health check.",
+    "Usage": "gstratus compute health-checks describe HEALTH_CHECK",
+    "APIMethodID": "compute.healthChecks.get",
+    "Args": [{ "Name": "healthCheck", "Description": "Health check name.", "Required": true }]
+  },
+  {
+    "Command": "compute project-info describe",
+    "Summary": "Describe Compute Engine project metadata.",
+    "Usage": "gstratus compute project-info describe",
+    "APIMethodID": "compute.projects.get"
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "kind": "discovery#restDescription",
+  "discoveryVersion": "v1",
+  "id": "storage:v1",
+  "name": "storage",
+  "version": "v1",
+  "baseUrl": "https://storage.googleapis.com/",
+  "resources": {
+    "buckets": {
+      "methods": {
+        "list": {
+          "id": "storage.buckets.list",
+          "path": "storage/v1/b",
+          "httpMethod": "GET",
+          "parameters": {
+            "project": { "type": "string", "location": "query", "required": true },
+            "prefix": { "type": "string", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" },
+            "maxResults": { "type": "integer", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/devstorage.read_only"]
+        }
+      }
+    },
+    "objects": {
+      "methods": {
+        "list": {
+          "id": "storage.objects.list",
+          "path": "storage/v1/b/{bucket}/o",
+          "httpMethod": "GET",
+          "parameters": {
+            "bucket": { "type": "string", "location": "path", "required": true },
+            "prefix": { "type": "string", "location": "query" },
+            "delimiter": { "type": "string", "location": "query" },
+            "pageToken": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/devstorage.read_only"]
+        },
+        "get": {
+          "id": "storage.objects.get",
+          "path": "storage/v1/b/{bucket}/o/{object}",
+          "httpMethod": "GET",
+          "parameters": {
+            "bucket": { "type": "string", "location": "path", "required": true },
+            "object": { "type": "string", "location": "path", "required": true },
+            "alt": { "type": "string", "location": "query" }
+          },
+          "scopes": ["https://www.googleapis.com/auth/devstorage.read_only"]
+        },
+        "insert": {
+          "id": "storage.objects.insert",
+          "path": "upload/storage/v1/b/{bucket}/o",
+          "httpMethod": "POST",
+          "parameters": {
+            "bucket": { "type": "string", "location": "path", "required": true },
+            "name": { "type": "string", "location": "query", "required": true },
+            "uploadType": { "type": "string", "location": "query", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/devstorage.read_write"]
+        },
+        "delete": {
+          "id": "storage.objects.delete",
+          "path": "storage/v1/b/{bucket}/o/{object}",
+          "httpMethod": "DELETE",
+          "parameters": {
+            "bucket": { "type": "string", "location": "path", "required": true },
+            "object": { "type": "string", "location": "path", "required": true }
+          },
+          "scopes": ["https://www.googleapis.com/auth/devstorage.read_write"]
+        }
+      }
+    }
+  }
+}
